@@ -1,0 +1,14 @@
+# Contributing
+
+Suggestions are welcome: open an issue or a pull request.
+
+Each entry should:
+
+- be freely accessible, or a recognized standard or regulation;
+- be actively maintained, if it is a tool;
+- fit one of the 23 properties of the framework (or the general section), with the most specific property chosen;
+- come with one sentence, in your own words, saying what it is useful for.
+
+Format: `- [Name](link) *(Kind)*: One sentence.` Kinds: Tool, Standard, Regulation, Guideline, Guide, Paper, Book, Benchmark, Dataset, Initiative.
+
+The list is also published on [trustworthy-algorithms.com/resources](https://trustworthy-algorithms.com/resources), so accepted changes are copied there.

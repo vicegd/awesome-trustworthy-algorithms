@@ -11,6 +11,8 @@ Each entry should:
 
 Format: `- [Name](link) *(Kind)*: One sentence.` Kinds: Tool, Standard, Regulation, Guideline, Guide, Paper, Book, Benchmark, Dataset, Initiative.
 
+Within each section, entries are in alphabetical order by name, except incidents, which go from the most recent to the oldest. New entries are put in their place automatically when they are published.
+
 Two sections use their own format:
 
 - **Incidents:** `- [Name](link) *(Incident, Year)*: One sentence. Properties: Property, Property.` The year is when the incident became public, and the properties are those that were missing, with their names as in the framework.

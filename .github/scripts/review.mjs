@@ -10,6 +10,9 @@
 //     Writes an issue for entries written by hand (README format, one per line),
 //     to be added to SECTION, e.g. "## Incidents" or "### Fairness".
 //
+//   node .github/scripts/review.mjs sort
+//     Puts the entries of README.md in order (see sortReadme).
+//
 //   node .github/scripts/review.mjs accept ISSUE_BODY_FILE
 //     When the issue is closed (review.yml), adds the ticked entries to their
 //     sections of README.md. The others are not published.
@@ -19,6 +22,32 @@ const [mode, ...args] = process.argv.slice(2);
 const LINK = /^- \[(.+?)\]\((\S+?)\)\s*\*\((.+?)\)\*:\s*(.+)$/;
 const HEAD =
   'Tick the entries to publish and **close this issue**: the ticked ones are added to the README (and to trustworthy-algorithms.com); the others are not published.';
+
+/**
+ * Order of the entries in every section: alphabetical by name, except incidents,
+ * from the most recent to the oldest (then by name).
+ */
+export function sortReadme(md) {
+  const lines = md.split('\n');
+  let section = '';
+  for (let i = 0; i < lines.length; ) {
+    if (/^#{2,3} /.test(lines[i])) section = lines[i];
+    if (!LINK.test(lines[i])) {
+      i += 1;
+      continue;
+    }
+    let j = i;
+    while (j < lines.length && LINK.test(lines[j])) j += 1;
+    const key = (l) => l.match(LINK)[1].toLowerCase();
+    const year = (l) => (l.match(LINK)[3].match(/\d{4}/) || ['0'])[0];
+    const run = lines.slice(i, j).sort((a, b) =>
+      section === '## Incidents' ? year(b).localeCompare(year(a)) || key(a).localeCompare(key(b)) : key(a).localeCompare(key(b)),
+    );
+    lines.splice(i, j - i, ...run);
+    i = j;
+  }
+  return lines.join('\n');
+}
 
 function item(section, line) {
   const [, name, url, kind, note] = line.match(LINK);
@@ -101,13 +130,14 @@ function accept(bodyFile) {
     md = md.slice(0, start) + `${block}${sep}${entry.line}\n` + md.slice(end);
     n += 1;
   }
-  fs.writeFileSync('README.md', md);
+  fs.writeFileSync('README.md', sortReadme(md));
   console.log(`${n} entries published`);
 }
 
 if (mode === 'propose-tools') await proposeTools(args[0]);
 else if (mode === 'propose') propose(...args);
 else if (mode === 'accept') accept(args[0]);
+else if (mode === 'sort') fs.writeFileSync('README.md', sortReadme(fs.readFileSync('README.md', 'utf8')));
 else {
   console.error('Usage: review.mjs propose-tools ISSUE_FILE | propose SECTION LINES_FILE ISSUE_FILE | accept ISSUE_BODY_FILE');
   process.exit(1);

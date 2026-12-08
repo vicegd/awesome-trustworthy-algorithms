@@ -1,0 +1,45 @@
+# When an issue titled "Incidents to review" is closed, adds the ticked incidents
+# to the README and asks trustworthy-algorithms.com to publish again.
+name: Publish reviewed incidents
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  accept:
+    if: startsWith(github.event.issue.title, 'Incidents to review')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add the ticked incidents
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s' "$BODY" > /tmp/issue.md
+          node .github/scripts/incidents.mjs accept /tmp/issue.md
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then echo "No incidents ticked."; exit 0; fi
+          git commit -m "Incidents: ${{ github.event.issue.title }}"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      # A push made with this token does not start update-site.yml: ask for the deploy here.
+      - name: Publish trustworthy-algorithms.com
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          TOKEN: ${{ secrets.TRUSTWORTHY_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::warning::No TRUSTWORTHY_DEPLOY_TOKEN; the site will update at its next daily build."; exit 0; fi
+          curl --fail-with-body -sS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/vicegd/trustworthy-algorithms/actions/workflows/deploy.yml/dispatches -d '{"ref":"main"}'

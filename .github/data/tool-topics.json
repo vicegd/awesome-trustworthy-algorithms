@@ -1,0 +1,20 @@
+{
+  "Correctness": "topic:formal-verification",
+  "Efficiency": "topic:green-ai",
+  "Integrity": "topic:data-poisoning",
+  "Observability": "topic:llm-observability",
+  "Privacy": "topic:differential-privacy",
+  "Provenance": "topic:data-lineage",
+  "Resilience": "topic:chaos-engineering",
+  "Reversibility": "topic:machine-unlearning",
+  "Robustness": "topic:adversarial-robustness",
+  "Safety": "topic:ai-safety",
+  "Security": "topic:llm-security",
+  "Communication": "topic:model-cards",
+  "Explainability": "topic:explainable-ai",
+  "Interpretability": "topic:mechanistic-interpretability",
+  "Supervision": "topic:human-in-the-loop",
+  "Accountability": "topic:responsible-ai",
+  "Contestability": "topic:algorithmic-recourse",
+  "Fairness": "topic:fairness-ml"
+}

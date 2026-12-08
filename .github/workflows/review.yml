@@ -1,6 +1,7 @@
-# When an issue titled "Incidents to review" is closed, adds the ticked incidents
-# to the README and asks trustworthy-algorithms.com to publish again.
-name: Publish reviewed incidents
+# When a review issue ("Incidents to review", "Tools to review", "Resources to review")
+# is closed, adds the ticked entries to the README and asks trustworthy-algorithms.com
+# to publish again. Unticked entries are not published.
+name: Publish reviewed entries
 
 on:
   issues:
@@ -11,27 +12,27 @@ permissions:
 
 jobs:
   accept:
-    if: startsWith(github.event.issue.title, 'Incidents to review')
+    if: contains(github.event.issue.title, 'to review')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Add the ticked incidents
+      - name: Add the ticked entries
         env:
           BODY: ${{ github.event.issue.body }}
         run: |
           printf '%s' "$BODY" > /tmp/issue.md
-          node .github/scripts/incidents.mjs accept /tmp/issue.md
+          node .github/scripts/review.mjs accept /tmp/issue.md
       - name: Commit
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          if git diff --cached --quiet; then echo "No incidents ticked."; exit 0; fi
-          git commit -m "Incidents: ${{ github.event.issue.title }}"
+          if git diff --cached --quiet; then echo "Nothing ticked."; exit 0; fi
+          git commit -m "Reviewed: ${{ github.event.issue.title }}"
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       # A push made with this token does not start update-site.yml: ask for the deploy here.

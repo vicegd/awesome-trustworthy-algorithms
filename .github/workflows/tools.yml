@@ -1,0 +1,36 @@
+# Once a month, proposes popular and active tools on GitHub for each property
+# (.github/data/tool-topics.json) in an issue "Tools to review".
+name: Propose tools
+
+on:
+  schedule:
+    - cron: '29 7 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node .github/scripts/review.mjs propose-tools /tmp/issue.md
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Remember the proposed tools
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/data/seen.json
+          git diff --cached --quiet || (git commit -m "Tools proposed for review" && git push)
+      - name: Open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s /tmp/issue.md ]; then echo "Nothing new to propose."; exit 0; fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Tools to review: $(date +'%B %Y')" --body-file /tmp/issue.md

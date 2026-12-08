@@ -1,0 +1,30 @@
+# When the list changes, ask trustworthy-algorithms.com to publish again, so that its
+# Resources page shows the change in a few minutes instead of at the next daily build.
+# Needs the secret TRUSTWORTHY_DEPLOY_TOKEN: a fine-grained token limited to the
+# repository vicegd/trustworthy-algorithms with the permission "Actions: Read and write".
+name: Update trustworthy-algorithms.com
+
+on:
+  push:
+    branches: [main]
+    paths: [README.md]
+  workflow_dispatch:
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run the deploy workflow of trustworthy-algorithms
+        env:
+          TOKEN: ${{ secrets.TRUSTWORTHY_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Secret TRUSTWORTHY_DEPLOY_TOKEN is missing; the site will update at its next daily build."
+            exit 0
+          fi
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/vicegd/trustworthy-algorithms/actions/workflows/deploy.yml/dispatches \
+            -d '{"ref":"main"}'
+          echo "Deploy of trustworthy-algorithms.com requested."

@@ -61,6 +61,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [Dafny](https://github.com/dafny-lang/dafny) *(Tool)*: Programming language with a built-in verifier: specifications and proofs of correctness checked as you write the code.
 - [TLA+](https://lamport.azurewebsites.net/tla/tla.html) *(Tool)*: Specification language and model checker for concurrent and distributed algorithms.
 - [Hypothesis](https://github.com/HypothesisWorks/hypothesis) *(Tool)*: Property-based testing for Python: generates inputs that try to break the properties a function should satisfy.
+- [100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) *(Tool)*: 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code.
 
 ### Efficiency
 
@@ -69,6 +70,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [CodeCarbon](https://github.com/mlco2/codecarbon) *(Tool)*: Estimates the energy use and carbon emissions of running code.
 - [MLPerf benchmarks (MLCommons)](https://mlcommons.org/benchmarks/) *(Benchmark)*: Industry benchmarks of training and inference performance, including power.
 - [Energy and Policy Considerations for Deep Learning in NLP](https://arxiv.org/abs/1906.02243) *(Paper)*: Strubell, Ganesh and McCallum (2019): the energy and carbon cost of training large models.
+- [awesome-trustworthy-deep-learning](https://github.com/MinghuiChen43/awesome-trustworthy-deep-learning) *(Tool)*: A curated list of trustworthy deep learning papers. Continually updating.
 
 ### Integrity
 
@@ -76,6 +78,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [Sigstore](https://www.sigstore.dev/) *(Tool)*: Signing and transparency log for software artifacts, so that tampering can be detected.
 - [in-toto](https://in-toto.io/) *(Tool)*: Framework to verify that every step of a software supply chain was carried out as intended.
+- [awesome-MLSecOps](https://github.com/RiccardoBiosas/awesome-MLSecOps) *(Tool)*: A curated list of MLSecOps tools and resources for securing machine learning and AI systems - adversarial ML defense, LLM security, AI red teaming, model scanning, supply-chain protection, and MLOps pipeline security.
 
 ### Observability
 
@@ -83,6 +86,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [OpenTelemetry](https://opentelemetry.io/) *(Tool)*: Vendor-neutral standard and tools for traces, metrics and logs.
 - [Evidently](https://github.com/evidentlyai/evidently) *(Tool)*: Open-source monitoring of data drift and model quality in production.
+- [langfuse](https://github.com/langfuse/langfuse) *(Tool)*: 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.
 
 ### Privacy
 
@@ -91,6 +95,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [The Algorithmic Foundations of Differential Privacy](https://doi.org/10.1561/0400000042) *(Book)*: Dwork and Roth (2014): the reference text on differential privacy.
 - [OpenDP](https://opendp.org/) *(Tool)*: Community library of vetted differential privacy algorithms.
 - [Opacus](https://github.com/pytorch/opacus) *(Tool)*: Training PyTorch models with differential privacy.
+- [differential-privacy](https://github.com/google/differential-privacy) *(Tool)*: Google's differential privacy libraries.
 
 ### Provenance
 
@@ -99,6 +104,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [SLSA](https://slsa.dev/) *(Standard)*: Supply-chain Levels for Software Artifacts: levels of assurance about how an artifact was built.
 - [C2PA](https://c2pa.org/) *(Standard)*: Open standard to attach verifiable provenance (content credentials) to images, video and documents.
 - [Datasheets for Datasets](https://doi.org/10.1145/3458723) *(Paper)*: Gebru et al. (2021): a standard set of questions documenting how a dataset was created and may be used.
+- [OpenMetadata](https://github.com/open-metadata/OpenMetadata) *(Tool)*: The Open Context Layer for Data and AI , OpenMetadata is the open platform for building trusted data context and business semantics for humans, AI assistants, and agents.
 
 ### Resilience
 
@@ -106,6 +112,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [Site Reliability Engineering books](https://sre.google/books/) *(Book)*: Google's books on running reliable systems, free to read online.
 - [Chaos Monkey](https://github.com/Netflix/chaosmonkey) *(Tool)*: Randomly terminates instances in production to check that services survive failures.
+- [howtheysre](https://github.com/upgundecha/howtheysre) *(Tool)*: A curated collection of publicly available resources on how technology and tech-savvy organizations around the world practice Site Reliability Engineering (SRE).
 
 ### Reversibility
 
@@ -113,6 +120,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [Sagas](https://doi.org/10.1145/38713.38742) *(Paper)*: Garcia-Molina and Salem (1987): long-lived transactions undone through compensating actions.
 - [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) *(Guide)*: Storing every change as an event, so that past states can be rebuilt and changes reverted.
+- [awesome-machine-unlearning](https://github.com/tamlhp/awesome-machine-unlearning) *(Tool)*: Awesome Machine Unlearning (A Survey of Machine Unlearning).
 
 ### Robustness
 
@@ -121,6 +129,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [Adversarial Robustness Toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox) *(Tool)*: Attacks, defences and robustness metrics for machine learning models.
 - [RobustBench](https://robustbench.github.io/) *(Benchmark)*: Standardized leaderboard of adversarial robustness.
 - [WILDS](https://wilds.stanford.edu/) *(Benchmark)*: Datasets with real distribution shifts, to test models beyond their training conditions.
+- [robustbench](https://github.com/RobustBench/robustbench) *(Tool)*: RobustBench: a standardized adversarial robustness benchmark [NeurIPS 2021 Benchmarks and Datasets Track].
 
 ### Safety
 
@@ -128,6 +137,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [Concrete Problems in AI Safety](https://arxiv.org/abs/1606.06565) *(Paper)*: Amodei et al. (2016): five practical research problems on accidents in machine learning systems.
 - [ISO 26262 (road vehicles, functional safety)](https://www.iso.org/standard/68383.html) *(Standard)*: Framework for the functional safety of electrical and electronic systems in cars, a model for safety-critical software.
+- [iFixAi](https://github.com/ifixai-ai/iFixAi) *(Tool)*: Independent Auditing of AI Agents. Run by human or the agent itself, to answer the most crucial question in the AI Agent Economy. Is the agent doing what is supposed to do? With iFixAi you can have this answer in less than 120 seconds.
 
 ### Security
 
@@ -135,6 +145,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) *(Guide)*: Community list of the most critical security risks of applications built on large language models.
 - [MITRE ATLAS](https://atlas.mitre.org/) *(Guide)*: Knowledge base of tactics and techniques used in attacks on AI systems.
+- [strix](https://github.com/usestrix/strix) *(Tool)*: Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.
 
 ## Socio-technical dimension
 
@@ -152,6 +163,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [SHAP](https://github.com/shap/shap) *(Tool)*: Explanations of individual predictions based on Shapley values.
 - [LIME](https://github.com/marcotcr/lime) *(Tool)*: Local surrogate models that explain individual predictions of any classifier.
 - [Captum](https://github.com/pytorch/captum) *(Tool)*: Attribution methods for PyTorch models.
+- [semantica](https://github.com/semantica-agi/semantica) *(Tool)*: Graph-Native Semantic Layer for Trustworthy Enterprise AI.
 
 ### Interpretability
 
@@ -160,6 +172,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [Interpretable Machine Learning](https://christophm.github.io/interpretable-ml-book/) *(Book)*: Christoph Molnar's free book on interpretable models and explanation methods.
 - [InterpretML](https://github.com/interpretml/interpret) *(Tool)*: Glass-box models (such as Explainable Boosting Machines) that can be read directly.
 - [Stop explaining black box machine learning models for high stakes decisions](https://doi.org/10.1038/s42256-019-0048-x) *(Paper)*: Rudin (2019): the case for interpretable models instead of explaining opaque ones.
+- [neuron-explorer](https://github.com/lyramakesmusic/neuron-explorer) *(Tool)*: Steering-first neuron explorer for Qwen3.5-4B: push every MLP neuron, keep every rollout, browse the results.
 
 ### Reliance
 
@@ -174,6 +187,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [Ironies of Automation](https://doi.org/10.1016/0005-1098(83)90046-8) *(Paper)*: Bainbridge (1983): why automating a task can make the human supervisor's job harder, not easier.
 - [EU AI Act, Article 14: Human oversight](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) *(Regulation)*: Requirement that high-risk AI systems can be effectively overseen, overridden and stopped by people.
+- [humanlayer](https://github.com/humanlayer/humanlayer) *(Tool)*: multiplayer coding agent workspace.
 
 ## Social dimension
 
@@ -190,6 +204,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [Closing the AI Accountability Gap](https://doi.org/10.1145/3351095.3372873) *(Paper)*: Raji et al. (2020): an end-to-end framework for internal algorithmic auditing.
 - [AI Incident Database](https://incidentdatabase.ai/) *(Dataset)*: Collection of real-world harms and near harms caused by AI systems.
+- [awesome-production-machine-learning](https://github.com/EthicalML/awesome-production-machine-learning) *(Tool)*: A curated list of awesome open source libraries to deploy, monitor, version and scale your machine learning.
 
 ### Autonomy
 
@@ -219,6 +234,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [Fairness and Machine Learning](https://fairmlbook.org/) *(Book)*: Barocas, Hardt and Narayanan: free textbook on the limitations and opportunities of fairness in ML.
 - [Fairlearn](https://github.com/fairlearn/fairlearn) *(Tool)*: Assessment and mitigation of unfairness in machine learning models.
 - [AI Fairness 360](https://github.com/Trusted-AI/AIF360) *(Tool)*: Metrics and bias mitigation algorithms across the ML pipeline.
+- [responsible-ai-toolbox](https://github.com/microsoft/responsible-ai-toolbox) *(Tool)*: Responsible AI Toolbox is a suite of tools providing model and data exploration and assessment user interfaces and libraries that enable a better understanding of AI systems. These interfaces and libraries empower developers and stakeholders of AI systems to develop and monitor AI more responsibly, and take better data-driven actions.
 
 ## Incidents
 

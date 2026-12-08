@@ -11,4 +11,4 @@ Each entry should:
 
 Format: `- [Name](link) *(Kind)*: One sentence.` Kinds: Tool, Standard, Regulation, Guideline, Guide, Paper, Book, Benchmark, Dataset, Initiative.
 
-The list is also published on [trustworthy-algorithms.com/resources](https://trustworthy-algorithms.com/resources), so accepted changes are copied there.
+The list is also published on [trustworthy-algorithms.com/resources](https://trustworthy-algorithms.com/resources), which reads this README once a day. To keep that working, keep the headings (`### Property name`, exactly as in the framework) and the format of each entry.

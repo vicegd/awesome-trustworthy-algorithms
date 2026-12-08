@@ -35,7 +35,7 @@ async function proposeTools(issueFile) {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const items = [];
   for (const [property, query] of Object.entries(topics)) {
-    const q = `${query} stars:>=300 pushed:>=${since} archived:false fork:false`;
+    const q = `${query} stars:>=300 pushed:>=${since} archived:false fork:false -topic:awesome-list`;
     const res = await fetch(
       `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=20`,
       {headers},
@@ -47,6 +47,7 @@ async function proposeTools(issueFile) {
     const repo = (await res.json()).items.find(
       (r) =>
         r.description &&
+        !/^awesome|howthey/i.test(r.name) && // other lists, not tools
         !seen.has(r.full_name.toLowerCase()) &&
         !readme.includes(`github.com/${r.full_name.toLowerCase()}`),
     );

@@ -33,4 +33,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ ! -s /tmp/issue.md ]; then echo "Nothing new to propose."; exit 0; fi
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "Tools to review: $(date +'%B %Y')" --body-file /tmp/issue.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Tools to review: $(date +'%B %Y')" --assignee vicegd --body-file /tmp/issue.md

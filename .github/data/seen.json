@@ -1,1 +1,18 @@
-[]
+[
+  "deadinternetstudios/100x-engineer-skill",
+  "ethicalml/awesome-production-machine-learning",
+  "google/differential-privacy",
+  "humanlayer/humanlayer",
+  "ifixai-ai/ifixai",
+  "langfuse/langfuse",
+  "lyramakesmusic/neuron-explorer",
+  "microsoft/responsible-ai-toolbox",
+  "minghuichen43/awesome-trustworthy-deep-learning",
+  "open-metadata/openmetadata",
+  "riccardobiosas/awesome-mlsecops",
+  "robustbench/robustbench",
+  "semantica-agi/semantica",
+  "tamlhp/awesome-machine-unlearning",
+  "upgundecha/howtheysre",
+  "usestrix/strix"
+]

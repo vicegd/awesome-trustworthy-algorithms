@@ -7,7 +7,7 @@ name: Update trustworthy-algorithms.com
 on:
   push:
     branches: [main]
-    paths: [README.md]
+    paths: [README.md, INCIDENTS.md, VENUES.md]
   workflow_dispatch:
 
 jobs:

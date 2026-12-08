@@ -1,5 +1,5 @@
 # When a review issue ("Incidents to review", "Tools to review", "Resources to review")
-# is closed, adds the ticked entries to the README and asks trustworthy-algorithms.com
+# is closed, adds the ticked entries to the list (README.md, INCIDENTS.md or VENUES.md) and asks trustworthy-algorithms.com
 # to publish again. Unticked entries are not published.
 name: Publish reviewed entries
 
@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md INCIDENTS.md VENUES.md
           if git diff --cached --quiet; then echo "Nothing ticked."; exit 0; fi
           git commit -m "Reviewed: ${{ github.event.issue.title }}"
           git push

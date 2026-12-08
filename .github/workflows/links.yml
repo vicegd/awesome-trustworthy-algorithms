@@ -18,5 +18,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 3 --accept 200,202,203,206,403,429 README.md CONTRIBUTING.md
+          args: --no-progress --max-retries 3 --accept 200,202,203,206,403,429 README.md INCIDENTS.md VENUES.md CONTRIBUTING.md
           fail: true

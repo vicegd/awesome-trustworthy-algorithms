@@ -36,7 +36,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 ## Frameworks, standards and regulation
 
-- [Ethics Guidelines for Trustworthy AI](https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai) *(Guideline)*: The European Commission's High-Level Expert Group on AI: seven requirements for lawful, ethical and robust AI (2019).
+- [Ethics Guidelines for Trustworthy AI](https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai) *(Guideline)*: The European Commission's aaaaaaaaaaaaaaaaaaaaaaaaaHigh-Level Expert Group on AI: seven requirements for lawful, ethical and robust AI (2019).
 - [NIST AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework) *(Standard)*: Voluntary framework to govern, map, measure and manage the risks of AI systems, with characteristics of trustworthy AI.
 - [ISO/IEC TR 24028:2020](https://www.iso.org/standard/77608.html) *(Standard)*: Overview of trustworthiness in AI: transparency, controllability, threats, and how to assess reliability, safety, security and privacy.
 - [ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html) *(Standard)*: Management system for organizations that develop or use AI.

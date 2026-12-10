@@ -53,8 +53,10 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *How far can a failure or a compromise spread?* ([About this property](https://trustworthy-algorithms.com/properties/containment))
 
+- [Firecracker](https://github.com/firecracker-microvm/firecracker) *(Tool)*: Lightweight microVM isolation used to sandbox untrusted workloads and autonomous code-execution agents.
 - [gVisor](https://github.com/google/gvisor) *(Tool)*: Application kernel that isolates containers from the host.
 - [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) *(Standard)*: Architecture in which no component is trusted by default, limiting how far a compromise can spread.
+- [Open Policy Agent (OPA)](https://github.com/open-policy-agent/opa) *(Tool)*: Policy engine for enforcing fine-grained capability boundaries, action quotas and least-privilege tool scopes.
 
 ### Correctness
 
@@ -110,7 +112,9 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *Does it keep its essential function and recover when components fail?* ([About this property](https://trustworthy-algorithms.com/properties/resilience))
 
+- [Chaos Mesh](https://github.com/chaos-mesh/chaos-mesh) *(Tool)*: Cloud-native chaos engineering platform for injecting component, network and I/O faults to verify graceful degradation and recovery.
 - [Chaos Monkey](https://github.com/Netflix/chaosmonkey) *(Tool)*: Randomly terminates instances in production to check that services survive failures.
+- [Resilience4j](https://github.com/resilience4j/resilience4j) *(Tool)*: Fault-tolerance library implementing circuit breakers, fallbacks, retries and bulkheads for resilient service continuity.
 - [Site Reliability Engineering books](https://sre.google/books/) *(Book)*: Google's books on running reliable systems, free to read online.
 
 ### Reversibility
@@ -125,7 +129,9 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *Does output quality hold under noisy, unexpected, or shifted inputs?* ([About this property](https://trustworthy-algorithms.com/properties/robustness))
 
+- [Alibi Detect](https://github.com/SeldonIO/alibi-detect) *(Tool)*: Open-source library for outlier, distribution-drift and out-of-distribution detection across tabular, text and vision inputs.
 - [Benchmarking Neural Network Robustness to Common Corruptions and Perturbations](https://openreview.net/forum?id=HJz6tiCqYm) *(Paper)*: Hendrycks and Dietterich (2019): standardized benchmarks for non-adversarial corruption and perturbation robustness (ImageNet-C/P).
+- [OpenOOD](https://github.com/Jingkang50/OpenOOD) *(Benchmark)*: Unified benchmark and evaluation suite for out-of-distribution detection and selective abstention under shift.
 - [WILDS](https://wilds.stanford.edu/) *(Benchmark)*: Datasets with real distribution shifts, to test models beyond their training conditions.
 
 ### Safety
@@ -152,8 +158,10 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *Do users know what the system does, what it cannot do, and when they are interacting with it?* ([About this property](https://trustworthy-algorithms.com/properties/communication))
 
+- [Model Card Toolkit](https://github.com/tensorflow/model-card-toolkit) *(Tool)*: Automates generation of standardized model cards documenting intended scope, validated metrics and known limitations.
 - [Model Cards for Model Reporting](https://doi.org/10.1145/3287560.3287596) *(Paper)*: Mitchell et al. (2019): short documents stating what a model is for, how it was evaluated and its limits.
 - [People + AI Guidebook](https://pair.withgoogle.com/guidebook/) *(Guide)*: Google PAIR's guidance on designing AI products people understand, including mental models and expectations.
+- [Towards Transparency by Design for Artificial Intelligence](https://doi.org/10.1007/s11948-020-00276-4) *(Paper)*: Felzmann et al. (2020): systematic framework for proactive, audience-tailored system-level disclosures.
 
 ### Explainability
 
@@ -175,8 +183,10 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *Do people depend on the system as much as it warrants, no more and no less?* ([About this property](https://trustworthy-algorithms.com/properties/reliance))
 
+- [Appropriate Reliance on AI Advice](https://doi.org/10.1145/3581641.3584066) *(Paper)*: Schemmer et al. (2023): conceptualizes and measures Relative AI Reliance (RAIR) and how explanations affect calibrated decision-making.
 - [Guidelines for Human-AI Interaction](https://doi.org/10.1145/3290605.3300233) *(Paper)*: Amershi et al. (2019): 18 validated design guidelines, several about setting expectations.
 - [Trust in Automation: Designing for Appropriate Reliance](https://doi.org/10.1518/hfes.46.1.50_30392) *(Paper)*: Lee and See (2004): the classic review on why people over- or under-rely on automation.
+- [Trust in Automation: Integrating Empirical Evidence](https://doi.org/10.1177/0018720814547570) *(Paper)*: Hoff and Bashir (2015): systematic synthesis of empirical factors driving automation bias and algorithm disuse.
 
 ### Supervision
 
@@ -184,6 +194,8 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [EU AI Act, Article 14: Human oversight](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) *(Regulation)*: Requirement that high-risk AI systems can be effectively overseen, overridden and stopped by people.
 - [Ironies of Automation](https://doi.org/10.1016/0005-1098(83)90046-8) *(Paper)*: Bainbridge (1983): why automating a task can make the human supervisor's job harder, not easier.
+- [Telerobotics, Automation, and Human Supervisory Control](https://archive.org/details/teleroboticsauto0000sher) *(Book)*: Sheridan (1992): foundational engineering text on human supervisory control levels and timely intervention.
+- [The Flaws of Policies Requiring Human Oversight of Government Algorithms](https://doi.org/10.1016/j.clsr.2022.105681) *(Paper)*: Green (2022): empirical critique of rubber-stamp human-in-the-loop oversight and institutional conditions for effective intervention.
 
 ## Social dimension
 
@@ -199,8 +211,10 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *Is someone identifiably responsible for each decision, and can a third party verify it?* ([About this property](https://trustworthy-algorithms.com/properties/accountability))
 
+- [Accountable Algorithms](https://pennlawreview.com/2017/02/23/accountable-algorithms/) *(Paper)*: Kroll et al. (2017): legal and technical foundations for verifiable accountability in automated decision systems.
 - [AI Incident Database](https://incidentdatabase.ai/) *(Dataset)*: Collection of real-world harms and near harms caused by AI systems.
 - [Closing the AI Accountability Gap](https://doi.org/10.1145/3351095.3372873) *(Paper)*: Raji et al. (2020): an end-to-end framework for internal algorithmic auditing.
+- [What to Account For When Accounting for Algorithms](https://doi.org/10.1145/3351095.3372833) *(Paper)*: Wieringa (2020): systematic literature review structuring algorithmic accountability around Bovens' actor–forum model.
 
 ### Autonomy
 
@@ -208,19 +222,25 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [Deceptive Patterns](https://www.deceptive.design/) *(Guide)*: Catalogue of interface tricks that push people into choices they did not intend.
 - [Digital Services Act, Article 25](https://eur-lex.europa.eu/eli/reg/2022/2065/oj) *(Regulation)*: Ban on online interfaces that deceive or manipulate users or impair their free and informed decisions.
+- [Human Autonomy in the Age of Artificial Intelligence](https://doi.org/10.1038/s42256-022-00449-9) *(Paper)*: Prunkl (2022): conceptual framework distinguishing agency, authenticity and freedom from algorithmic manipulation.
+- [Technology, Autonomy, and Manipulation](https://doi.org/10.14763/2019.2.1410) *(Paper)*: Susser, Roessler and Nissenbaum (2019): foundational analysis of hidden algorithmic manipulation and threats to self-determination.
 
 ### Beneficence
 
 *Is its cumulative effect on society and the environment positive?* ([About this property](https://trustworthy-algorithms.com/properties/beneficence))
 
+- [A Unified Framework of Five Principles for AI in Society](https://doi.org/10.1162/99608f92.8cd550d1) *(Paper)*: Floridi and Cowls (2019): synthesizes beneficence alongside non-maleficence, autonomy, justice and explicability.
 - [AI for Good (ITU)](https://aiforgood.itu.int/) *(Initiative)*: United Nations platform that connects AI projects with the Sustainable Development Goals.
+- [Aligning Artificial Intelligence with Climate Change Mitigation](https://doi.org/10.1038/s41558-022-01377-7) *(Paper)*: Kaack et al. (2022): framework for assessing direct, indirect and systemic climate impacts of AI deployments.
 - [Tackling Climate Change with Machine Learning](https://doi.org/10.1145/3485128) *(Paper)*: Rolnick et al. (2022): where machine learning can help to reduce emissions and adapt to climate change.
 
 ### Contestability
 
 *Can an affected person challenge a decision and obtain a review?* ([About this property](https://trustworthy-algorithms.com/properties/contestability))
 
+- [Conceptualising Contestability: Perspectives on Contesting Algorithmic Decisions](https://doi.org/10.1145/3449180) *(Paper)*: Lyons, Velloso and Miller (2021): legal and HCI foundations for meaningful ex-post algorithmic appeals.
 - [Contestable AI by Design: Towards a Framework](https://doi.org/10.1007/s11023-022-09611-z) *(Paper)*: Alfrink et al. (2022): system features and development practices that make AI decisions open to dispute.
+- [Counterfactual Explanations Without Opening the Black Box](https://jolt.law.harvard.edu/assets/articlePDFs/v31/Counterfactual-Explanations-without-Opening-the-Black-Box-Sandra-Wachter-et-al.pdf) *(Paper)*: Wachter, Mittelstadt and Russell (2018): actionable counterfactual recourse enabling affected individuals to contest automated decisions.
 - [GDPR, Article 22](https://eur-lex.europa.eu/eli/reg/2016/679/oj) *(Regulation)*: Right not to be subject to solely automated decisions, and to contest them.
 
 ### Fairness

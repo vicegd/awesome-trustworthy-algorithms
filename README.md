@@ -76,6 +76,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *Do data, models, and computations remain free of corruption and improper alteration?* ([About this property](https://trustworthy-algorithms.com/properties/integrity))
 
+- [Data Validation for Machine Learning](https://proceedings.mlsys.org/paper_files/paper/2019/hash/928f1160e52192e3e0017fb63ab65391-Abstract.html) *(Paper)*: Breck et al. (2019): schema and pipeline validation to detect silent data corruption and training-serving skew in ML systems.
 - [in-toto](https://in-toto.io/) *(Tool)*: Framework to verify that every step of a software supply chain was carried out as intended.
 - [Sigstore](https://www.sigstore.dev/) *(Tool)*: Signing and transparency log for software artifacts, so that tampering can be detected.
 
@@ -124,8 +125,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *Does output quality hold under noisy, unexpected, or shifted inputs?* ([About this property](https://trustworthy-algorithms.com/properties/robustness))
 
-- [Adversarial Robustness Toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox) *(Tool)*: Attacks, defences and robustness metrics for machine learning models.
-- [RobustBench](https://robustbench.github.io/) *(Benchmark)*: Standardized leaderboard and benchmark of adversarial robustness.
+- [Benchmarking Neural Network Robustness to Common Corruptions and Perturbations](https://openreview.net/forum?id=HJz6tiCqYm) *(Paper)*: Hendrycks and Dietterich (2019): standardized benchmarks for non-adversarial corruption and perturbation robustness (ImageNet-C/P).
 - [WILDS](https://wilds.stanford.edu/) *(Benchmark)*: Datasets with real distribution shifts, to test models beyond their training conditions.
 
 ### Safety
@@ -140,8 +140,11 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 *Does it resist someone who deliberately tries to exploit it?* ([About this property](https://trustworthy-algorithms.com/properties/security))
 
+- [Adversarial Robustness Toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox) *(Tool)*: Attacks, defences and evaluation metrics against adversarial evasion, poisoning, extraction and inference threats on machine learning models.
 - [MITRE ATLAS](https://atlas.mitre.org/) *(Guide)*: Knowledge base of tactics and techniques used in attacks on AI systems.
+- [NIST AI 100-2: Adversarial Machine Learning](https://www.nist.gov/publications/adversarial-machine-learning-taxonomy-and-terminology-attacks-and-mitigations-0) *(Standard)*: NIST taxonomy and terminology of adversarial attacks and mitigations across predictive, generative and agentic AI.
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) *(Guide)*: Community list of the most critical security risks of applications built on large language models.
+- [RobustBench](https://robustbench.github.io/) *(Benchmark)*: Standardized leaderboard and benchmark evaluating model defences against adversarial attacks and corruptions.
 
 ## Socio-technical dimension
 
@@ -189,6 +192,7 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 *Can people with diverse abilities use it on equal terms?* ([About this property](https://trustworthy-algorithms.com/properties/accessibility))
 
 - [axe-core](https://github.com/dequelabs/axe-core) *(Tool)*: Automated accessibility testing engine for websites.
+- [Considerations for AI Fairness for People with Disabilities](https://doi.org/10.1145/3362077.3362086) *(Paper)*: Trewin et al. (2019): how algorithmic systems create accessibility and fairness barriers for people with disabilities and how to mitigate them.
 - [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) *(Standard)*: The W3C recommendation for accessible web content.
 
 ### Accountability
